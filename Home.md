@@ -23,18 +23,18 @@ After the end of analysis, metagenomic environment without Hi-C links is found. 
 ## Implemetation ##
 Developed algorithm was implemeted like bash script.
 Project pipeline is shown in the picture below.
-<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/pipeline.png" alt="Project pipeline" width="650">
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/pipeline.png" alt="Project pipeline">
 
 ## Input file ##
-* $GENE_FILE.fasta
-* $READS_DIR/*.fasta
-* $HI-C_READS_DIR/*.fasta
+* `$GENE_FILE.fasta`
+* `$READS_DIR/*.fasta`
+* `$HI-C_READS_DIR/*.fasta`
 
 ## Output file ##
-* $WORK_DIR/output/1/merged/graph.gfa - de Bruijn graph in GFA format for orgiginal genomic environment
-* $WORK_DIR/1/selected_reads.fasta - Hi-C reads that extend the orgiginal genomic environment
-* $WORK_DIR/output/2/merged/graph.gfa - de Bruijn graph in GFA format for extended genomic environment
-* $WORK_DIR/output/2/hic_map.txt - mapping Hi-C reads to the contigs in the format: <contig id 1> <contig id 2> <Hi-C weight> where hi-c weight is equal to count of Hi-C crosslink between this two contigs.
+* `$WORK_DIR/output/1/merged/graph.gfa` - de Bruijn graph in GFA format for orgiginal genomic environment
+* `$WORK_DIR/1/selected_reads.fasta` - Hi-C reads that extend the orgiginal genomic environment
+* `$WORK_DIR/output/2/merged/graph.gfa` - de Bruijn graph in GFA format for extended genomic environment
+* `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs in the format: <contig id 1> <contig id 2> <Hi-C weight> where hi-c weight is equal to count of Hi-C crosslink between this two contigs.
 
 ## Installation ##
 # Prerequisites #

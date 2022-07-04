@@ -37,7 +37,7 @@ Project pipeline is shown in the picture below.
 * `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs in the format: <contig id 1> <contig id 2> <Hi-C weight> where hi-c weight is equal to count of Hi-C crosslink between this two contigs.
 
 ## Installation ##
-# Prerequisites #
+**Prerequisites**
 * java (>= 1.8 version)
 * python (3 version)
 * [bwa](http://bio-bwa.sourceforge.net/bwa.shtml) `conda install bwa`
@@ -54,7 +54,7 @@ Project pipeline is shown in the picture below.
 * `--maxradius` maximum allowed distance between every k-mer and taret gen. It is optioanl parameter. Default value is 3000.
 
 ## Usage example ##
-# Prerequisities: #
+**Prerequisities:**
 * InSilicoSeq: pip install InSilicoSeq
 * Sim3C: pip install --user git+https://github.com/cerebis/sim3C
 

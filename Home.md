@@ -2,26 +2,26 @@
 
 It also provides user with tools for comparing two metagenomes. For more details, please consult the [reads classifier description](https://github.com/ivartb/metacherchant/blob/master/ReadsClassifier.md).
 
-In the MetaCherchant was added possiblilty to build genomic environment of a nucleotide sequence using Hi-C pair reads. The implemetation is based on [MetaCherchant, tool environment-finder](https://github.com/ctlab/metacherchant), [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) and [SAMTOOLS](http://www.htslib.org/doc/samtools.html). For more details, please consult the [Hi-C environment finder description](https://github.com/ivartb/metacherchant/blob/master/HiCEnvironmentFinder.md).
+In the MetaCherchant was added possibility to build genomic environment of a nucleotide sequence using Hi-C pair reads. The implementation is based on [MetaCherchant, tool environment-finder](https://github.com/ctlab/metacherchant), [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) and [SAMTOOLS](http://www.htslib.org/doc/samtools.html). For more details, please consult the [Hi-C environment finder description](https://github.com/ivartb/metacherchant/blob/master/HiCEnvironmentFinder.md).
 
 ## Description ##
 
 It is proposed to build genomic environment using Hi-C links in four stages:
 1. Build genomic environment of a target nucleotide sequence using [MetaCherchant, tool environment-finder](https://github.com/ctlab/metacherchant).
-After the end of analysis, metagenomic environment without Hi-C links is found. On the figure below, there is a schematic representation of the original genomic environment. Target contig are marked in red. Contigs included in the genomic environment are marked in blue. The other contigs have greq colour.
+After the end of analysis, metagenomic environment without Hi-C links is found. On the figure below, there is a schematic representation of the original genomic environment. Target contig are marked in red. Contigs included in the genomic environment are marked in blue. The other contigs have grey colour.
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_1.png" alt="Original genomic environment" width="650">
 
-2. On the second step, pair of Hi-C reads, that extend the original genomic environment, will be found. For it will be found pair of Hi-C reads, in which one read is inside the original genomic environment and the other - outside the original environment. On the figure below, Hi-C links, which extend the original genomic environment, is shown as a red dotted line, all othet Hi-C link have black colour.
+2. On the second step, pair of Hi-C reads, that extend the original genomic environment, will be found. For it will be found pair of Hi-C reads, in which one read is inside the original genomic environment and the other - outside the original environment. On the figure below, Hi-C links, which extend the original genomic environment, is shown as a red dotted line, all other Hi-C link have black colour.
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_2.png" alt="Hi-C links that extend original genomic environment" width="650">
 
-3. On the third step, the genomic environment with Hi-C links will be build. The genomic environment arount target genes and all Hi-C reads, found on the second step, will be constructed and joined into a single graph. It is possible with MetaCherchant multiple-metagenome mode. On the figure below, there is a schematic representation of the extended genomic environment. After the end of analysis, found metagenomic environment can be visualised using de Bruijn graph.
+3. On the third step, the genomic environment with Hi-C links will be build. The genomic environment around target genes and all Hi-C reads, found on the second step, will be constructed and joined into a single graph. It is possible with MetaCherchant multiple-metagenome mode. On the figure below, there is a schematic representation of the extended genomic environment. After the end of analysis, found metagenomic environment can be visualised using de Bruijn graph.
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_3.png" alt="Extended genomic environment" width="650">
 
-4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by Bandage to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruine graph visualization with Hi-C links.
+4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by Bandage to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruijn graph visualization with Hi-C links.
 <img src="https://github.com/Shostina/metacherchant/blob/wiki/images/example.PNG" alt="Visualization of extended genomic environment" width="650">
 
-## Implemetation ##
-Developed algorithm was implemeted like bash script.
+## Implementation ##
+Developed algorithm was implemented like bash script.
 Project pipeline is shown in the picture below.
 <img src="https://github.com/Shostina/metacherchant/blob/wiki/images/pipeline.png" alt="Project pipeline">
 
@@ -31,15 +31,15 @@ Project pipeline is shown in the picture below.
 * `$HI-C_READS_DIR/*.fasta` - folder with two files with paired Hi-C reads. Assume that the i-th read in first file and the i-th read in second file constitute a read pair. FASTA and FASTQ formats are supported.
 
 ## Output file ##
-* `$WORK_DIR/output/1/merged/graph.gfa` - de Bruijn graph in GFA format for orgiginal genomic environment
-* `$WORK_DIR/1/selected_reads.fasta` - Hi-C reads that extend the orgiginal genomic environment
+* `$WORK_DIR/output/1/merged/graph.gfa` - de Bruijn graph in GFA format for original genomic environment
+* `$WORK_DIR/1/selected_reads.fasta` - Hi-C reads that extend the original genomic environment
 * `$WORK_DIR/output/2/merged/graph.gfa` - de Bruijn graph in GFA format for extended genomic environment
 * `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs in the format: <contig id 1> <contig id 2> <Hi-C weight> where hi-c weight is equal to count of Hi-C crosslink between this two contigs.
 
 ## Installation ##
 **Prerequisites**
 * java (>= 1.8 version)
-* python (3 version)
+* python (>= 3.5 version)
 * [bwa](http://bio-bwa.sourceforge.net/bwa.shtml) `conda install bwa`
 * [samtools](http://www.htslib.org/doc/samtools-view.html) `conda install -c bioconda samtools`
 
@@ -50,21 +50,21 @@ Project pipeline is shown in the picture below.
 * `--work-dir` working directory with intermediate files, logs and output folder.
 * `--metacherchant` path to metacherchant jar file.
 * `--k` --- the size of k-mer used in de Bruijn graph. It is optioanl parameter. Default value is 31.
-* `--coverage` the minimum coverage threshold for a k-mer to be included in the graph. It is optioanl parameter. Default value is 200.
-* `--maxradius` maximum allowed distance between every k-mer and taret gen. It is optioanl parameter. Default value is 3000.
+* `--coverage` the minimum coverage threshold for a k-mer to be included in the graph. It is optional parameter. Default value is 200.
+* `--maxradius` maximum allowed distance between every k-mer and target gen. It is optional parameter. Default value is 3000.
 
 ## Usage example ##
-**Prerequisities:**
-* InSilicoSeq: pip install InSilicoSeq
-* Sim3C: pip install --user git+https://github.com/cerebis/sim3C
+**Prerequisites:**
+* [InSilicoSeq](https://github.com/HadrienG/InSilicoSeq): pip install InSilicoSeq
+* [Sim3C](https://github.com/cerebis/sim3C): pip install --user git+https://github.com/cerebis/sim3C
 
-Test based on generated WGS and Hi-C reads. For reads generating fragment of [Salmonella's genome]() and [genome of Salmonella's plasmid]() was used.
-The file salmonella.fasta contains fragment of Salmonella's nucleotide sequences (~100 000 pair of nucleotide) and plasmid's nucleotide sequences (~100 000 pair of nucleotide).
+Test based on generated WGS and Hi-C reads. Fragment of [Salmonella's genome](https://www.ncbi.nlm.nih.gov/nuccore/NC_003197.2) and [genome of Salmonella's plasmid pSLT](https://www.ncbi.nlm.nih.gov/nuccore/NC_003277.2) was used for reads generation.
+The file [salmonella.fasta]() contains fragment of Salmonella's nucleotide sequences (~100 000 pair of nucleotide) and plasmid's nucleotide sequences (~100 000 pair of nucleotide).
 WGS readsets was generated by [InSilicoSeq](https://insilicoseq.readthedocs.io/en/latest/index.html) tool. Was generated 30 000 WGS read pairs.
 `iss generate -p 8 -g salmonella.fasta --coverage exponential --model HiSeq -n 0.03M -o wgs_reads`.
 Hi-C readsets was generated by [sim3C](https://github.com/cerebis/sim3C) tool. Was generated 30 000 Hi-C read pairs.
 `sim3C -n 30000 -l 126 --profile sim3c_profile.txt -m hic -e HpaII --convert salmonella.fasta hic.fastq`
-File hic.fastq should be seaparated to two fastq files (hic_R1.fastq and hic_R2.fastq) with pair of Hi-C reads. You can use for it bash script:
+File hic.fastq should be separated to two fastq files (hic_R1.fastq and hic_R2.fastq) with pair of Hi-C reads. You can use for it bash script:
 ~~~
 #!/bin/bash
 paste - - - - - - - - < hic.fastq \
@@ -92,5 +92,9 @@ k = 31,
 coverage = 5,
 maximum radius = 100 000.
 
+### Results visualisation
 
+The obtained genomic environment can be visualized in [Bandage](http://rrwick.github.io/Bandage/). 
+The original context contains only genome of plasmid because source gen is from plasmid's genome. The extended Hi-C context contains genome of plasmid and genome of Salmonella, because there are Hi-C links between plasmid’s and bacteria's genomes.
 
+![example](https://user-images.githubusercontent.com/17966048/154980704-5d5b06cf-bedc-4a3c-b2f7-5e5691b7b340.png)

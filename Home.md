@@ -55,8 +55,8 @@ Project pipeline is shown in the picture below.
 
 ## Usage example ##
 **Prerequisites:**
-* [InSilicoSeq](https://github.com/HadrienG/InSilicoSeq): pip install InSilicoSeq
-* [Sim3C](https://github.com/cerebis/sim3C): pip install --user git+https://github.com/cerebis/sim3C
+* [InSilicoSeq](https://github.com/HadrienG/InSilicoSeq): `pip install InSilicoSeq`
+* [Sim3C](https://github.com/cerebis/sim3C): `pip install --user git+https://github.com/cerebis/sim3C`
 
 **Reads generation:**
 

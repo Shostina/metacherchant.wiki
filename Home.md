@@ -23,7 +23,7 @@ After the end of analysis, metagenomic environment without Hi-C links is found. 
 ## Implementation ##
 Developed algorithm was implemented like bash script.
 Project pipeline is shown in the picture below.
-![pipeline](https://github.com/Shostina/metacherchant/blob/wiki/images/pipeline.png)
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/pipeline.png" alt="Pipeline">
 
 ## Input file ##
 * `$GENE_FILE.fasta` - a FASTA file with the target nucleotide sequences, for each of which a genomic environment will be built.

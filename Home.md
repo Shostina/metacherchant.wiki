@@ -18,7 +18,7 @@ After the end of analysis, metagenomic environment without Hi-C links is found. 
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_3.png" alt="Extended genomic environment" width="650">
 
 4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by Bandage to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruijn graph visualization with Hi-C links.
-<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Salm_2.png" alt="Visualization of extended genomic environment">
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Salm_2.png" alt="Visualization of extended genomic environment" width="500">
 
 ## Implementation ##
 Developed algorithm was implemented like bash script.

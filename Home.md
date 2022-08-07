@@ -8,8 +8,8 @@ In the MetaCherchant was added possibility to build genomic environment of a nuc
 
 It is proposed to build genomic environment using Hi-C links in four stages:
 1. Build genomic environment of a target nucleotide sequence using [MetaCherchant, tool environment-finder](https://github.com/ctlab/metacherchant).
-After the end of analysis, metagenomic environment without Hi-C links is found. On the figure below, there is a schematic representation of the original genomic environment. Target contig are marked in red. Contigs included in the genomic environment are marked in blue. The other contigs have grey colour.
-<img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_1.png" alt="Original genomic environment" width="650">
+After the end of analysis, metagenomic environment without Hi-C links is found. Result of first step is _seqs.fasta_ and _graph.gfa_ files. On the figure below, there is a schematic representation of the original genomic environment. Target contig are marked in red. Contigs included in the genomic environment are marked in blue. The other contigs have grey colour.
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/hiccontext_0.png" alt="Original genomic environment" width="650">
 
 2. On the second step, pair of Hi-C reads, that extend the original genomic environment, will be found. For it will be found pair of Hi-C reads, in which one read is inside the original genomic environment and the other - outside the original environment. On the figure below, Hi-C links, which extend the original genomic environment, is shown as a red dotted line, all other Hi-C link have black colour.
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_2.png" alt="Hi-C links that extend original genomic environment" width="650">
@@ -17,7 +17,7 @@ After the end of analysis, metagenomic environment without Hi-C links is found. 
 3. On the third step, the genomic environment with Hi-C links will be build. The genomic environment around target genes and all Hi-C reads, found on the second step, will be constructed and joined into a single graph. It is possible with MetaCherchant multiple-metagenome mode. On the figure below, there is a schematic representation of the extended genomic environment. After the end of analysis, found metagenomic environment can be visualised using de Bruijn graph.
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_3.png" alt="Extended genomic environment" width="650">
 
-4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by Bandage to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruijn graph visualization with Hi-C links.
+4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by [Bandage]() to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruijn graph visualization with Hi-C links.
 <img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Salm_2.png" alt="Visualization of extended genomic environment" width="500">
 
 ## Implementation ##
@@ -25,23 +25,74 @@ Developed algorithm was implemented like bash script.
 Project pipeline is shown in the picture below.
 <img src="https://github.com/Shostina/metacherchant/blob/wiki/images/pipeline.png" alt="Pipeline">
 
-## Input file ##
+Below is a detailed description of the implementation of this four steps:
+
+1. To build original genomic environment [MetaCherchant.jar](https://github.com/Shostina/metacherchant/blob/wiki/out/metacherchant.jar) is used. 
+The mandatory input files are:
+* `$GENE_FILE.fasta` - a FASTA file with the target nucleotide sequences, for each of which a genomic environment will be built.
+* `$READS_DIR/*.fasta` - files with metagenomic reads. FASTA and FASTQ formats are supported.
+The output files are:
+* `$WORK_DIR/output/1/merged/graph.gfa` - de Bruijn graph in GFA format for original genomic environment.
+* `$WORK_DIR/output/1/merged/seqs.fasta` - list of contigs in FASTA format that is contains in de Bruijn graph.
+
+2. To find pair of Hi-C reads, that extend the original genomic environment, BWA and Samtools utilites are used. In this code, variables _seqs_, _hi_c_r1_ _and _hi_c_r2_ is used. _hi_c_r1_ and _hi_c_r2_ contain path to two files, that contain pair of Hi-C reads. Expected that the i-th read in first file and the i-th read in second file constitute a read pair. _Seqs_ variable is the path to seqs.fasta file that was created in the first step. The result of this step is _selected_reads.fasta_ file that contains list of Hi-C reads.
+~~~
+bwa index $seqs
+bwa mem $seqs $hi_c_r1 $hi_c_r2 > all_hic_reads.sam
+samtools view -f 0x5 -F 0x908 -o filteredHiC_1.bam all_hic_reads.sam"
+samtools view filteredHiC_1.bam | awk ' {print ">"1"\n"$10} ' -> selected_reads.fasta
+~~~
+The input files of this step are:
+* `$HI-C_READS_DIR/*.fasta` - folder with two files(_hi_c_r1_ and _hi_c_r2_) with paired Hi-C reads. 
+* `$WORK_DIR/output/1/merged/seqs.fasta` - FASTA file that was created in the first step.
+
+The output file is `$WORK_DIR/1/selected_reads.fasta` that contains list of Hi-C read that extend original genomic environment.
+
+3. To build Hi-C extended genomic environment [MetaCherchant.jar](https://github.com/Shostina/metacherchant/blob/wiki/out/metacherchant.jar) is used. In this step new input parameter _--hicseq_ is used. _--hicseq_ contains path to file with hi-c reads that extend original genomic context. Genomic environment will be built around nucleotide sequences from _--hicseq_ file but this nucleotide sequences will not be separated into separate contigs (instead of nucleotide sequences from _--seq_ file).
+
+The mandatory input files are:
+* `$GENE_FILE.fasta` - a FASTA file with the target nucleotide sequences, for each of which a genomic environment will be built.
+* `$READS_DIR/*.fasta` - files with metagenomic reads. FASTA and FASTQ formats are supported.
+* `$WORK_DIR/1/selected_reads.fasta` - FASTA file that was created in the second step.
+
+The output file is `$WORK_DIR/output/2/merged/graph.gfa` - de Bruijn graph in GFA format for Hi-C extended genomic environment.
+
+4. To map all Hi-C reads on the final de Bruijn graph BWA and Samtools utilites are used. In this code, variables _seqs_, _hi_c_r1 _and _hi_c_r2_ is used. _hi_c_r1_ and _hi_c_r2_ contains path to two files, that contain pair of Hi-C reads. Expected that the i-th read in first file and the i-th read in second file constitute a read pair. _Seqs_ variable is the path to seqs.fasta file that was created in the third step. 
+~~~
+bwa index seqs.fasta
+bwa mem seqs.fasta $hi_c_r1 $hi_c_r2 > filteredHiC_2.sam
+samtools view -f 1 -F 2060 -b -o filteredHiC_pair_map.bam filteredHiC_2.sam
+samtools view filteredHiC_pair_map.bam | awk '($3!=$7 && $7!="=")' - > filtered_HiC_diff_chr.sam
+python hic_map.py filtered_HiC_diff_chr.sam
+~~~
+
+The file filtered_HiC_diff_chr.sam contains pairs of contig, both of them connecte by Hi-C crosslink to each other. Python script `hic_map.py` calculate value of Hi-C crosslink between each pair of contigs and write result in file `hic_map.txt`. This file can be used in (Bandage)[] to draw Hi-C crosslinks on the graph `$WORK_DIR/output/2/merged/graph.gfa`. 
+
+The input files of this step are:
+* `$HI-C_READS_DIR/*.fasta` - folder with two files(_hi_c_r1_ and _hi_c_r2_) with paired Hi-C reads. 
+* `$WORK_DIR/output/2/merged/seqs.fasta` - FASTA file that was created in the third step.
+
+The output file is `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs in the format: <contig id 1> <contig id 2> <Hi-C weight> where hi-c weight is equal to count of Hi-C crosslink between this two contigs.
+
+
+## Input/Output files ##
+**Input files:**
 * `$GENE_FILE.fasta` - a FASTA file with the target nucleotide sequences, for each of which a genomic environment will be built.
 * `$READS_DIR/*.fasta` - files with metagenomic reads. FASTA and FASTQ formats are supported.
 * `$HI-C_READS_DIR/*.fasta` - folder with two files with paired Hi-C reads. Assume that the i-th read in first file and the i-th read in second file constitute a read pair. FASTA and FASTQ formats are supported.
 
-## Output file ##
+**Output files:**
 * `$WORK_DIR/output/1/merged/graph.gfa` - de Bruijn graph in GFA format for original genomic environment
 * `$WORK_DIR/1/selected_reads.fasta` - Hi-C reads that extend the original genomic environment
 * `$WORK_DIR/output/2/merged/graph.gfa` - de Bruijn graph in GFA format for extended genomic environment
 * `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs in the format: <contig id 1> <contig id 2> <Hi-C weight> where hi-c weight is equal to count of Hi-C crosslink between this two contigs.
 
 ## Installation ##
-**Prerequisites**
-* java (>= 1.8 version)
-* python (>= 3.5 version)
-* [bwa](http://bio-bwa.sourceforge.net/bwa.shtml) `conda install bwa`
-* [samtools](http://www.htslib.org/doc/samtools-view.html) `conda install -c bioconda samtools`
+* [metacherchant.jar](https://github.com/Shostina/metacherchant/blob/master/out/metacherchant.jar)
+* JRE (>= 1.8 version) `conda install -c conda-forge openjdk=11`
+* Python (>= 3.5 version) `conda install -c anaconda python=3.8`
+* [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) `conda install bwa`
+* [Samtools](http://www.htslib.org/doc/samtools-view.html) `conda install -c bioconda samtools`
 
 ## Parameters of HiCEnvironmentFinder.sh script ##
 * `--reads` list of all input files with metagenomic reads separated by space. FASTA and FASTQ formats are supported.

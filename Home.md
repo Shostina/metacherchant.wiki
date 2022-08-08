@@ -88,12 +88,12 @@ The input files of this step are:
 The output file is `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs. This file contains three columns: _Contig Id 1_, _Contig Id 2_, _Hi-C weight_ where Hi-C weight is equal to count of Hi-C crosslink between this two contigs.
 
 ## Input/Output files ##
-**Input files: **
+**Input files:**
 * `$GENE_FILE.fasta` - a FASTA file with the target nucleotide sequences, for each of which a genomic environment will be built.
 * `$READS_DIR/*.fasta` - files with metagenomic reads. FASTA and FASTQ formats are supported.
 * `$HI-C_READS_DIR/*.fasta` - folder with two files with paired Hi-C reads. Assume that the i-th read in first file and the i-th read in second file constitute a read pair. FASTA and FASTQ formats are supported.
 
-**Output files: **
+**Output files:**
 * `$WORK_DIR/output/1/merged/graph.gfa` - de Bruijn graph in GFA format for original genomic environment
 * `$WORK_DIR/1/selected_reads.fasta` - Hi-C reads that extend the original genomic environment
 * `$WORK_DIR/output/2/merged/graph.gfa` - de Bruijn graph in GFA format for extended genomic environment

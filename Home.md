@@ -85,8 +85,7 @@ The input files of this step are:
 * `$HI-C_READS_DIR/*.fasta` - folder with two files(_hi_c_r1_ and _hi_c_r2_) with paired Hi-C reads. 
 * `$WORK_DIR/output/2/merged/seqs.fasta` - FASTA file that was created in the third step.
 
-The output file is `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs in the format: <contig id 1> <contig id 2> <Hi-C weight> where hi-c weight is equal to count of Hi-C crosslink between this two contigs.
-
+The output file is `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs. This file contains three column: _Contig Id 1_, _Contig Id 2_,  _Hi-C weight_ where Hi-C weight is equal to count of Hi-C crosslink between this two contigs.
 
 ## Input/Output files ##
 **Input files:**

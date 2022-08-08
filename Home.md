@@ -144,7 +144,7 @@ paste - - - - - - - - < hic.fastq \
     | cut -f 5-8 | tr "\t" "\n" > hic_R2.fastq
 ~~~
 
-**The extended Hi-C environment construction: **
+**The extended Hi-C environment construction:**
 
 Folder [example](https://github.com/Shostina/metacherchant/tree/master/Hi-C%20pipline/example) contains generated WGS and Hi-C read pairs for these two source genomes.
 
@@ -167,7 +167,7 @@ k = 31,
 coverage = 5,
 maximum radius = 100 000.
 
-**Results visualisation: **
+**Results visualisation:**
 
 The obtained genomic environment can be visualized in [Bandage](http://rrwick.github.io/Bandage/). 
 The original context contains only genome of plasmid because source gen is from plasmid's genome. The extended Hi-C context contains genome of plasmid and genome of Salmonella, because there are Hi-C links between plasmid’s and bacteria's genomes. ["1/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/1/merged/graph.gfa) file contains de Bruijn graph for original context. ["2/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) file contains de Bruijn graph for extended Hi-C context. ["2/hic_map.txt"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/2/hic_map.txt) contains list of contig pairs that have Hi-C links.

@@ -81,7 +81,7 @@ The input files of this step are:
 * `$HI-C_READS_DIR/*.fasta` - folder with two files(_hi_c_r1_ and _hi_c_r2_) with paired Hi-C reads. 
 * `$WORK_DIR/output/2/merged/seqs.fasta` - FASTA file that was created in the third step.
 
-The output file is `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs. This file contains three columns: _Contig Id 1_, _Contig Id 2_, _Hi-C weight_ where Hi-C weight is equal to count of Hi-C crosslink between this two contigs.
+The output file is `$WORK_DIR/output/2/hic_map.txt` - mapping Hi-C reads to the contigs. This file contains three columns: _Contig Id 1_, _Contig Id 2_, _Hi-C weight_ where _Hi-C weight_ is equal to count of Hi-C crosslink between this two contigs.
 
 ## Installation ##
 You can clone github repository to get needed source from MetaCherchant repository

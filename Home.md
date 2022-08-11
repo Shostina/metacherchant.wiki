@@ -172,11 +172,19 @@ maximum radius = 100 000.
 
 The obtained genomic environment can be visualized in [Bandage](https://github.com/Shostina/Bandage).
 The original context contains only genome of plasmid because source gen is from plasmid's genome. The extended Hi-C context contains genome of plasmid and genome of Salmonella, because there are Hi-C links between plasmid’s and bacteria's genomes. ["1/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/1/merged/graph.gfa) file contains de Bruijn graph for original context. ["2/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) file contains de Bruijn graph for extended Hi-C context. ["2/hic_map.txt"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/2/hic_map.txt) contains list of contig pairs that have Hi-C links.
+
 1. Load [final de Brijne graph](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) in the Bandage:
-![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_1.png)
+
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Bandage_1.png" alt="bandage 1 step" width="300">
+
 2. Load [Hi-C mapping file](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/2/hic_map.txt) in theBandage:
-![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_2.png)
+
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Bandage_2.png" alt="bandage 1 step" width="300">
+
 3. Change settings if you want. For example, was chosen Hi-C edge inclusion filter = "All Hi-C edges between component" (Tools -> Settings -> Hi-C Settings):
-![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_3.png)
+
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Bandage_3.png" alt="bandage 1 step" width="500">
+
 4. Push "Draw graph" button: 
-![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_4.png)
+
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Bandage_4.png" alt="bandage 1 step" width="1100">

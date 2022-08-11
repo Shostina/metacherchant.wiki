@@ -173,6 +173,9 @@ maximum radius = 100 000.
 The obtained genomic environment can be visualized in [Bandage](https://github.com/Shostina/Bandage).
 The original context contains only genome of plasmid because source gen is from plasmid's genome. The extended Hi-C context contains genome of plasmid and genome of Salmonella, because there are Hi-C links between plasmid’s and bacteria's genomes. ["1/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/1/merged/graph.gfa) file contains de Bruijn graph for original context. ["2/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) file contains de Bruijn graph for extended Hi-C context. ["2/hic_map.txt"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/2/hic_map.txt) contains list of contig pairs that have Hi-C links.
 
+<img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Salm_ex.png" alt="Salmonella example" width="500">
+
+**To visualize a graph in Bandage with Hi-C crosslinks, you should do the following steps:**
 1. Load [final de Brijne graph](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) in the Bandage:
 
 <img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Bandage_1.png" alt="bandage 1 step" width="300">

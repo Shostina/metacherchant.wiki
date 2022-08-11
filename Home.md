@@ -62,7 +62,9 @@ If you want to use Bandage to visualize de Bruijn graph with Hi-C crosslinks, yo
 Folder [example](https://github.com/Shostina/metacherchant/tree/master/Hi-C%20pipline/example) contains WGS and Hi-C read pairs, that was generated for Fragment of [Salmonella's genome](https://www.ncbi.nlm.nih.gov/nuccore/NC_003197.2) and [genome of Salmonella's pSLT plasmid](https://www.ncbi.nlm.nih.gov/nuccore/NC_003277.2). Salmonella contains pSLT plasmid so there are Hi-C links between this two genomes.
 
 [wgs_reads](https://github.com/Shostina/metacherchant/tree/wiki/Hi-C_pipline/example/wgs_reads) folder contains generated WGS reads.
+
 [hic_R1.fastq](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example/hic_R1.fastq), [hic_R2.fastq](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example/hic_R1.fastq) files contains generated Hi-C reads.
+
 [Seq.fasta](https://github.com/Shostina/metacherchant/blob/master/Hi-C%20pipline/example/seq.fasta) file contains target gen from genome of plasmid.
 
 Genomic environment with Hi-C links was constructed with [HiCEnvironmentFinder.sh](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C%20pipline/HiCEnvironmentFinder.sh) script:

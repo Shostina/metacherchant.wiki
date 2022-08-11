@@ -63,6 +63,7 @@ Folder [example](https://github.com/Shostina/metacherchant/tree/master/Hi-C%20pi
 
 [wgs_reads](https://github.com/Shostina/metacherchant/tree/wiki/Hi-C_pipline/example/wgs_reads) folder contains generated WGS reads.
 [hic_R1.fastq](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example/hic_R1.fastq), [hic_R2.fastq](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example/hic_R1.fastq) files contains generated Hi-C reads.
+[Seq.fasta](https://github.com/Shostina/metacherchant/blob/master/Hi-C%20pipline/example/seq.fasta) file contains target gen from genome of plasmid.
 
 Genomic environment with Hi-C links was constructed with [HiCEnvironmentFinder.sh](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C%20pipline/HiCEnvironmentFinder.sh) script:
 ~~~

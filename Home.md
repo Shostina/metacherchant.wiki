@@ -17,7 +17,7 @@ After the end of analysis, metagenomic environment without Hi-C links is found. 
 3. On the third step, the genomic environment with Hi-C links will be build. The genomic environment around target genes and all Hi-C reads, found on the second step, will be constructed and will be joined into a single graph. It is possible with MetaCherchant multiple-metagenome mode. On the figure below, there is a schematic representation of the extended genomic environment. After the end of analysis, found metagenomic environment can be visualised using de Bruijn graph.
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_3.png" alt="Extended genomic environment" width="650">
 
-4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by [Bandage]() to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruijn graph visualization with Hi-C links.
+4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by [Bandage](https://github.com/Shostina/Bandage) to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruijn graph visualization with Hi-C links.
 <img src="https://github.com/Shostina/metacherchant/blob/wiki/images/Salm_2.png" alt="Visualization of extended genomic environment" width="500">
 
 ## Implementation ##
@@ -76,7 +76,7 @@ samtools view -f 1 -F 2060 -b -o filteredHiC_pair_map.bam filteredHiC_2.sam
 samtools view filteredHiC_pair_map.bam | awk '($3!=$7 && $7!="=")' - > filtered_HiC_diff_chr.sam
 ~~~
 
-The file filtered_HiC_diff_chr.sam contains pairs of contig, both of them connecte by Hi-C crosslink to each other. Python script `hic_map.py` calculate count of Hi-C crosslink between each pair of contigs and write result in file `hic_map.txt`. This file can be used in (Bandage)[] to draw Hi-C crosslinks in the graph `$WORK_DIR/output/2/merged/graph.gfa`. 
+The file filtered_HiC_diff_chr.sam contains pairs of contig, both of them connecte by Hi-C crosslink to each other. Python script `hic_map.py` calculate count of Hi-C crosslink between each pair of contigs and write result in file `hic_map.txt`. This file can be used in (Bandage)[https://github.com/Shostina/Bandage] to draw Hi-C crosslinks in the graph `$WORK_DIR/output/2/merged/graph.gfa`. 
 ~~~
 python hic_map.py filtered_HiC_diff_chr.sam
 ~~~
@@ -112,6 +112,7 @@ Besides you need to set the following prerequisites:
 * Python (>= 3.5 version) `conda install -c anaconda python=3.8`
 * [BWA](http://bio-bwa.sourceforge.net/bwa.shtml) `conda install bwa`
 * [Samtools](http://www.htslib.org/doc/samtools-view.html) `conda install -c bioconda samtools`
+If you want to use Bandage to visualize de Bruijn graph with Hi-C crosslinks, you should built Bandage from (source code)[https://github.com/Shostina/Bandage]. This version wasn't released in the root branch https://github.com/rrwick/Bandage.
 
 ## Parameters of HiCEnvironmentFinder.sh script ##
 * `--reads` list of all input files with metagenomic reads separated by space. FASTA and FASTQ formats are supported.
@@ -169,7 +170,13 @@ maximum radius = 100 000.
 
 **Results visualisation:**
 
-The obtained genomic environment can be visualized in [Bandage](http://rrwick.github.io/Bandage/). 
+The obtained genomic environment can be visualized in [Bandage](https://github.com/Shostina/Bandage).
 The original context contains only genome of plasmid because source gen is from plasmid's genome. The extended Hi-C context contains genome of plasmid and genome of Salmonella, because there are Hi-C links between plasmid’s and bacteria's genomes. ["1/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/1/merged/graph.gfa) file contains de Bruijn graph for original context. ["2/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) file contains de Bruijn graph for extended Hi-C context. ["2/hic_map.txt"](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/2/hic_map.txt) contains list of contig pairs that have Hi-C links.
-
-![example](https://github.com/Shostina/metacherchant/blob/wiki/images/Salm_ex.png)
+1. Load [final de Brijne graph](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) in the Bandage:
+![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_1.png)
+2. Load [Hi-C mapping file](https://github.com/Shostina/metacherchant/blob/wiki/Hi-C_pipline/example_work_dir/2/hic_map.txt) in theBandage:
+![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_2.png)
+3. Change settings if you want. For example, was chosen Hi-C edge inclusion filter = "All Hi-C edges between component" (Tools -> Settings -> Hi-C Settings):
+![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_3.png)
+4. Push "Draw graph" button: 
+![example](https://github.com/Shostina/metacherchant/tree/wiki/images/Bandage_4.png)

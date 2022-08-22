@@ -88,3 +88,7 @@ The obtained genomic environment can be visualized in [Bandage](https://github.c
 The extended Hi-C context contains genome of plasmid and genome of Salmonella, because there are Hi-C links between plasmid's and bacteria's genomes. ["1/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example_work_dir/output/1/merged/graph.gfa) file contains de Bruijn graph for original context. ["2/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) file contains de Bruijn graph for extended Hi-C context. ["2/hic_map.txt"](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example_work_dir/2/hic_map.txt) contains list of contig pairs that have Hi-C links.
 ["2/merged/graph.gfa"](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example_work_dir/output/2/merged/graph.gfa) and  ["2/hic_map.txt"](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example_work_dir/2/hic_map.txt) files were used to visualize graph with Hi-C crosslinks in the [Bandage](https://github.com/Shostina/Bandage).
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/Bandage_4.png" alt="bandage 4 step" width="1100">
+
+### Citation
+
+If you use MetaCherchant to constract Hi-C extended environment in your research, please cite the following publication:

@@ -5,16 +5,16 @@ In the MetaCherchant was added possibility to build genomic environment of a nuc
 It is proposed to build genomic environment using Hi-C links in four stages:
 1. Build genomic environment of a target nucleotide sequence using [MetaCherchant, tool environment-finder](https://github.com/ctlab/metacherchant).
 After the end of analysis, metagenomic environment without Hi-C links is found. On the figure below, there is a schematic representation of the original genomic environment. Target contig are marked in red. Contigs included in the genomic environment are marked in blue. The other contigs have grey colour.
-<img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_0.png" alt="Original genomic environment" width="650">
+<img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_0_1.png" alt="Original genomic environment" width="650">
 
 2. On the second step, pair of Hi-C reads, that extend the original genomic environment, will be found. For it will be found pair of Hi-C reads, in which one read is inside the original genomic environment and the other - outside the original environment. On the figure below, Hi-C links, which extend the original genomic environment, is shown as a red dotted line, all other Hi-C link have black colour.
-<img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_2.png" alt="Hi-C links that extend original genomic environment" width="650">
+<img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_2_1.png" alt="Hi-C links that extend original genomic environment" width="750">
 
 3. On the third step, the genomic environment with Hi-C links will be build. The genomic environment around target genes and all Hi-C reads, found on the second step, will be constructed and will be joined into a single graph. It is possible with MetaCherchant multiple-metagenome mode. On the figure below, there is a schematic representation of the extended genomic environment. After the end of analysis, found metagenomic environment can be visualised using de Bruijn graph.
-<img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_3.png" alt="Extended genomic environment" width="650">
+<img src="https://github.com/Shostina/metacherchant/blob/master/images/hiccontext_3_1.png" alt="Extended genomic environment" width="750">
 
 4. On the last step all Hi-C reads will be mapped on the final graph. The result of this step is hic_map.txt file that can be used by [Bandage](https://github.com/Shostina/Bandage) to visualize Hi-C links in the de Bruijn graph. On the figure below, there is example of de Bruijn graph visualization with Hi-C links.
-<img src="https://github.com/Shostina/metacherchant/blob/master/images/Salm_2.png" alt="Visualization of extended genomic environment" width="500">
+<img src="https://github.com/Shostina/metacherchant/blob/master/images/Salm_2_1.png" alt="Visualization of extended genomic environment" width="500">
 
 ## Implementation ##
 Developed algorithm was implemented like bash script.

@@ -141,7 +141,7 @@ Folder [example](https://github.com/Shostina/metacherchant/tree/master/Hi-C%20pi
 Folder [example](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example/) contains WGS and Hi-C read pairs, that was generated for fragment of [Salmonella's genome](https://www.ncbi.nlm.nih.gov/nuccore/NC_003197.2) and [genome of Salmonella's pSLT plasmid](https://www.ncbi.nlm.nih.gov/nuccore/NC_003277.2). Salmonella contains pSLT plasmid so there are Hi-C links between this two genomes.
 
 * [wgs_reads](https://github.com/Shostina/metacherchant/tree/wiki/Hi-C_pipline/example/wgs_reads) folder contains generated WGS reads.
-* [hic_R1.fastq](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example/hic_R1.fastq), [hic_R2.fastq](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example/hic_R1.fastq) files contains generated Hi-C reads.
+* [hic_R1.fastq](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example/hic_R1.fastq), [hic_R2.fastq](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example/hic_R1.fastq) files contain generated Hi-C reads.
 * [Seq.fasta](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/example/seq.fasta) file contains target gen from genome of plasmid.
 
 Genomic environment with Hi-C links was constructed with [HiCEnvironmentFinder.sh](https://github.com/Shostina/metacherchant/blob/master/Hi-C_pipline/HiCEnvironmentFinder.sh) script:
@@ -184,3 +184,18 @@ The original context contains only genome of plasmid because source gen is from 
 4. Push "Draw graph" button: 
 
 <img src="https://github.com/Shostina/metacherchant/blob/master/images/Bandage_4.png" alt="bandage 1 step" width="1100">
+
+## Citation
+
+If you use MetaCherchant to build genomic environment with Hi-C crosslinks in your research, please cite the following publication:
+
+
+## Contact
+
+Please report any problems directly to the GitHub [issue tracker](https://github.com/ctlab/metacherchant/issues).<br/>
+Also, you can send your feedback to [shostina77@gmail.com](mailto:shostina77@gmail.com) or [abivanov@itmo.ru](mailto:abivanov@itmo.ru).
+
+
+## License
+
+The MIT License (MIT)

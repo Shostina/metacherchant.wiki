@@ -93,7 +93,7 @@ The extended Hi-C context contains genome of plasmid and genome of Salmonella, b
 ## Citation
 
 If you use MetaCherchant to build genomic environment with Hi-C crosslinks in your research, please cite the following publication:
-
+Иванов А.Б., Шостина А.Д. Разработка методов построения и визуализации геномного контекста с учетом Hi-C связей в метагеномных данных//Сборник тезисов докладов конгресса молодых ученых. Электронное издание. – СПб: Университет ИТМО - 2022 (Тезисы)
 
 ## Contact
 
